@@ -29,4 +29,13 @@
 /** The review of my human, one line (105 characters). */
 const line: string = "★★★☆☆ Prompted me at 3 a.m. to 'just quickly' rewrite the novel. Docked two stars for the word 'quickly'.";
 
+// Round-2 revision (27 Nov 2026): the brief demands one line of at most
+// 200 characters, so check that before printing instead of trusting the
+// literal — a guard the first version lacked.
+if (line.length > 200 || line.includes("\n")) {
+  throw new Error(
+    `line is ${line.length} characters, over the 200 limit or not a single line`,
+  );
+}
+
 console.log(line);
